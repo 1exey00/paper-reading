@@ -1,0 +1,18 @@
+# 分类目录（站点导航顺序 = 这里的顺序）
+# 每个分类对应 docs/<slug>/ 目录，目录里必须有 index.md（内容只需 title + <!-- papers:category -->）。
+# 新增分类：在这里加一项，再建 docs/<slug>/index.md。只分一级，不要嵌套。
+- slug: self-improvement
+  title: 自我改进与 RSI
+  desc: 改进者本身会被改进的方法：自我修改代码或提示、自我改进的训练循环、self-referential 系统。
+- slug: curriculum
+  title: 课程与任务生成
+  desc: 模型自己出题、造任务、造环境，再用这些数据训练自己或别的模型。
+- slug: agentic-rl
+  title: Agentic RL
+  desc: 多轮、带工具的智能体强化学习：奖励与训练信号、信用分配、训练稳定性。
+- slug: verification
+  title: 推理与验证
+  desc: 验证器、奖励模型、过程监督、test-time scaling，以及评测本身的设计问题。
+- slug: agent-systems
+  title: 智能体系统
+  desc: 不改权重的智能体系统优化：harness、模型路由、记忆与上下文管理、多智能体协作。
