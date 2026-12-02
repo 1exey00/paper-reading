@@ -1,0 +1,22 @@
+/* 论文原图：白底，深色模式下也看得清 */
+.md-typeset figure img {
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 0.2rem;
+}
+.md-typeset figure {
+  margin: 1.5em auto;
+}
+.md-typeset figcaption {
+  max-width: 40rem;
+  text-align: left;
+  font-style: normal;
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+}
+/* 正文行距稍宽，中文长文更好读 */
+.md-typeset p,
+.md-typeset li {
+  line-height: 1.8;
+}
