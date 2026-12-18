@@ -19,3 +19,7 @@ hide:
 <!-- papers:overview -->
 
 也可以按[标签](tags.md)找。
+
+## 专题对比
+
+- [Harness 自进化：站内 9 篇论文横向对比](topics/harness-self-evolution.md)

@@ -26,6 +26,9 @@ log = logging.getLogger("mkdocs.hooks.papers")
 FRONT_MATTER = re.compile(r"\A\ufeff?---\s*\n(.*?)\n---\s*(\n|\Z)", re.S)
 MARKER = re.compile(r"<!--\s*papers:(recent|overview|category)(?:\s+(\d+))?\s*-->")
 REQUIRED = ("title", "short", "paper", "authors", "published", "date", "tags", "tldr")
+# 跨论文的专题对比页放 docs/topics/，不是论文页，不做 front matter 校验，导航里排在分类后面。
+TOPICS_SLUG = "topics"
+TOPICS_TITLE = "专题对比"
 
 _categories: list[dict] = []
 _cat_by_slug: dict[str, dict] = {}
@@ -93,6 +96,8 @@ def on_files(files, config, **kwargs):
     for f in files.documentation_pages():
         src = f.src_uri
         parts = src.split("/")
+        if parts[0] == TOPICS_SLUG:
+            continue
         if len(parts) == 2 and parts[1] == "index.md" and parts[0] not in _cat_by_slug:
             log.warning(f"docs/{parts[0]}/ 不在 categories.yml 里，先登记分类")
         if not _is_paper(src):
@@ -153,6 +158,8 @@ def on_nav(nav, config, files, **kwargs):
                 )
                 sections.append((order[slug], item))
                 continue
+            if slug == TOPICS_SLUG:
+                item.title = TOPICS_TITLE
         if isinstance(item, Page) and item.file and item.file.src_uri == "index.md":
             home.append(item)
         else:
